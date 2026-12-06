@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --color-terracotta: #C77F70;
+  --color-terracotta-dark: #AE6859;
+  --color-terracotta-soft: #E9CCC4;
+  --color-teal-deep: #174E4B;
+  --color-teal-dark: #103A38;
+  --color-cream: #F3E9DC;
+  --color-cream-light: #FAF5EE;
+  --color-walnut: #8A6849;
+  --color-charcoal: #252321;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+  }
+
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+/* Subtle architectural fluted wood pinstripe inspired by the café wall panels */
+.bg-fluted-subtle {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(138, 104, 73, 0.05) 0px,
+    rgba(138, 104, 73, 0.05) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+}
+
+/* Warm backlit LED mirror glow inspired by the café's circular mirrors */
+.mirror-glow {
+  box-shadow: 0 0 0 1px rgba(199, 127, 112, 0.28), 0 18px 45px -18px rgba(199, 127, 112, 0.42);
+}
+
+/* Lightweight entrance & scroll reveal animations */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-1 {
+  animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-2 {
+  animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.animate-hero-3 {
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.animate-hero-4 {
+  animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-1,
+  .animate-hero-2,
+  .animate-hero-3,
+  .animate-hero-4,
+  .reveal-section {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
